@@ -7,7 +7,7 @@ I'm Anthony, a software engineer in Los Angeles. Before code, I was a barista, a
 
 ### [bui](https://github.com/anthonybui1/bui)
 
-My Claude Code plugin of agent skills for writing less, but higher quality code. The buoy works there too.
+My Claude Code plugin of agent skills for writing less, but higher quality code, forked from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan. The buoy works there too.
 
 ```text
 /plugin marketplace add anthonybui1/bui

@@ -91,7 +91,6 @@ SQUAT_CSS = """
 @keyframes drift{to{transform:translateX(-200px)}}
 .spin{animation:spin 40s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .tw{animation:tw 3s ease-in-out infinite}@keyframes tw{50%{opacity:.25}}
-.fly{animation:fly 28s linear infinite}@keyframes fly{to{transform:translateX(-1500px)}}
 """
 
 
@@ -170,7 +169,9 @@ def scenery(name, t):
     if name == "dark":
         for i in range(46):
             twinkle = f' class="tw" style="animation-delay:-{rnd.random() * 3:.1f}s"' if i % 3 == 0 else ""
-            out += f'<circle{twinkle} cx="{rnd.randint(10, W - 10)}" cy="{rnd.randint(10, 330)}" r="{rnd.choice((1.5, 2, 3))}" fill="#fff"/>'
+            x, y = rnd.randint(10, W - 10), rnd.randint(10, 330)
+            if x > 650 or not 40 < y < 260:  # keep stars off the name
+                out += f'<circle{twinkle} cx="{x}" cy="{y}" r="{rnd.choice((1.5, 2, 3))}" fill="#fff"/>'
         out += '<path d="M1096 52a52 52 0 1 0 42 84a44 44 0 0 1-42-84Z" fill="#fff3c9"/>'
     else:
         out += '<circle cx="1080" cy="112" r="92" fill="#fff" opacity=".35"/><circle cx="1080" cy="112" r="60" fill="#ffd24d"/>'
@@ -186,7 +187,7 @@ def scenery(name, t):
         x, y = 62 * math.cos(a), 62 * math.sin(a)
         spokes += f"M0 0L{x:.0f} {y:.0f}"
         cabins += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="8" fill="{(RED, YELLOW, CREAM)[i % 3]}"/>'
-    out += (f'<g transform="translate(1108 366)"><path d="M0 0L-34 96M0 0L34 96" stroke="{t["wheel"]}" stroke-width="7"/>'
+    out += (f'<g transform="translate(1128 382) scale(.82)"><path d="M0 0L-34 96M0 0L34 96" stroke="{t["wheel"]}" stroke-width="7"/>'
             f'<g class="spin"><circle r="62" fill="none" stroke="{t["wheel"]}" stroke-width="6"/>'
             f'<path d="{spokes}" stroke="{t["wheel"]}" stroke-width="3"/>{cabins}</g></g>'
             f'<path fill="{t["pier"]}" d="M1010 446H1200V460H1010ZM1030 460h9v60h-9ZM1080 460h9v60h-9ZM1130 460h9v60h-9ZM1180 460h9v60h-9Z"/>')
@@ -196,13 +197,12 @@ def scenery(name, t):
 def squat(name, display):
     t = THEMES[name]
     rings = "".join(f'<ellipse class="a ring" cx="770" cy="{SEA + 14}" rx="{rx}" ry="15" fill="none" stroke="#fff" stroke-width="6"/>' for rx in (170, 225))
-    birds = "" if name == "dark" else f'<g class="fly" fill="none" stroke="{NAVY}" stroke-width="5" stroke-linecap="round"><path d="M1240 214q14-16 26 0q12-16 26 0M1310 250q11-13 21 0q10-13 21 0"/></g>'
     glow = "" if name == "light" else '<g class="a squat"><circle cx="770" cy="176" r="150" fill="url(#glow)"/></g>'
     body = (
         f'<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="{t["sky"][0]}"/><stop offset=".75" stop-color="{t["sky"][1]}"/></linearGradient>'
         f'<radialGradient id="glow"><stop stop-color="{YELLOW}" stop-opacity=".55"/><stop offset="1" stop-color="{YELLOW}" stop-opacity="0"/></radialGradient>'
         f'<clipPath id="card"><rect width="{W}" height="{H}" rx="28"/></clipPath></defs><g clip-path="url(#card)">'
-        f'<rect width="{W}" height="{H}" fill="url(#sky)"/>{scenery(name, t)}{birds}'
+        f'<rect width="{W}" height="{H}" fill="url(#sky)"/>{scenery(name, t)}'
         + display.text("ANTHONY", 52, 136, 77, t["name"]) + display.text("BUI", 52, 238, 77, t["name"])
         + wave(SEA - 14, 11, "w1", t["sea"][0]) + glow
         + f'<g transform="translate(770 {SEA})">{buoy()}</g>{rings}'
