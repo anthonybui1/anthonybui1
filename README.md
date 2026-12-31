@@ -1,8 +1,13 @@
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="anthony-still.webp">
+  <img src="anthony.webp" width="100%" alt="ANTHONY in giant stone letters standing in shallow water at dusk. A pulse runs through the name, bursting each letter open to show its molten core, then snapping it shut.">
+</picture>
+
 ## About Me
 My name is **Anthony**, and I am a software engineer working out of beautiful Los Angeles, CA. :v:
 
 I am a tech transplant, having been a barista, pharmacy and ophthalmic technician. 
-Outside of coding I enjoy powerlifting in the 74kg weight class. I love learning and teaching,
+I love learning and teaching,
 and I believe that the most important thing a person can do is to learn new things everyday.
 
 ## Here is my favorite tech
